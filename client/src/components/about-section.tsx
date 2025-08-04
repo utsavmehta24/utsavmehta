@@ -1,24 +1,16 @@
 import { Download } from "lucide-react";
 import { PERSONAL_INFO, CURRENT_EXPERIENCE } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
-import { apiRequest } from "@/lib/queryClient";
 
 export default function AboutSection() {
-  const handleResumeDownload = async () => {
-    try {
-      const response = await apiRequest("GET", "/api/resume");
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Utsav_Mehta_Resume.txt';
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
-    } catch (error) {
-      console.error('Failed to download resume:', error);
-    }
+  const handleResumeDownload = () => {
+    const resumePath = '/attached_assets/Resume 5a_1754242529136.pdf';
+    const link = document.createElement('a');
+    link.href = resumePath;
+    link.download = 'Utsav_Mehta_Resume.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (

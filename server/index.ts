@@ -1,8 +1,15 @@
+/**
+ * Main server application entry point.
+ * Sets up Express server with MongoDB connection, Vite middleware for development,
+ * and API routes for the portfolio website.
+ */
+
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { connectDB } from "./config/db";
 
+// Initialize Express application
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
