@@ -3,8 +3,11 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ThemeProvider } from "@/hooks/use-theme";
 import Home from "@/pages/home";
 import NotFound from "@/pages/not-found";
+import Chatbot from "@/components/chatbot";
+import ScrollToTop from "@/components/scroll-to-top";
 
 function Router() {
   return (
@@ -18,10 +21,14 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
+      <ThemeProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+          <Chatbot />
+          <ScrollToTop />
+        </TooltipProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }
