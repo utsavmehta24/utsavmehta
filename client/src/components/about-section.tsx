@@ -1,5 +1,5 @@
 import { Download, Award, BookOpen, Users, TrendingUp } from "lucide-react";
-import { PERSONAL_INFO, CURRENT_EXPERIENCE } from "@/lib/constants";
+import { PERSONAL_INFO } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
@@ -22,8 +22,8 @@ export default function AboutSection() {
 
   const stats = [
     { icon: Award, value: PERSONAL_INFO.cgpa, label: "CGPA / 10", color: "text-blue-600", bgColor: "bg-blue-50" },
-    { icon: BookOpen, value: "6+", label: "Projects", color: "text-green-600", bgColor: "bg-green-50" },
-    { icon: Users, value: "2+", label: "Years Experience", color: "text-purple-600", bgColor: "bg-purple-50" },
+    { icon: BookOpen, value: "10+", label: "Projects", color: "text-green-600", bgColor: "bg-green-50" },
+    { icon: Users, value: "1+", label: "Years in Projects", color: "text-purple-600", bgColor: "bg-purple-50" },
     { icon: TrendingUp, value: "100%", label: "Dedication", color: "text-orange-600", bgColor: "bg-orange-50" }
   ];
 
@@ -132,21 +132,7 @@ export default function AboutSection() {
                 at {PERSONAL_INFO.institution}, maintaining a strong academic record with a CGPA of {PERSONAL_INFO.cgpa}/10.
               </motion.p>
               
-              <motion.p 
-                className="text-lg text-slate-600 leading-relaxed"
-                initial={{ opacity: 0, y: 20 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.8 }}
-              >
-                Currently gaining hands-on experience as a{" "}
-                <motion.span 
-                  className="text-cyan-600 font-semibold"
-                  whileHover={{ scale: 1.05 }}
-                >
-                  {CURRENT_EXPERIENCE.title}
-                </motion.span>{" "}
-                at {CURRENT_EXPERIENCE.company}, where I'm developing expertise in cloud infrastructure, networking, and IT security.
-              </motion.p>
+              
               
               {/* Enhanced Key Stats */}
               <motion.div 

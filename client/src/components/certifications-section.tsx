@@ -1,4 +1,5 @@
 import { Award, Cloud, Brain, Bot } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { SiAmazon } from "react-icons/si";
 import { CERTIFICATIONS, CURRENT_EXPERIENCE } from "@/lib/constants";
 import { Badge } from "@/components/ui/badge";
@@ -86,7 +87,7 @@ export default function CertificationsSection() {
                       <p className="text-slate-600 dark:text-gray-300 text-sm mb-3 leading-relaxed transition-colors duration-300 group-hover:text-slate-700 dark:group-hover:text-gray-200">
                         {cert.description}
                       </p>
-                      <div className="flex flex-wrap gap-1">
+                      <div className="flex flex-wrap gap-1 mb-4">
                         {cert.technologies.map((tech, techIndex) => (
                           <motion.div
                             key={techIndex} 
@@ -104,6 +105,16 @@ export default function CertificationsSection() {
                           </motion.div>
                         ))}
                       </div>
+
+                      {"link" in cert && cert.link && (
+                        <div className="pt-1">
+                          <Button asChild variant="outline" size="sm" className="transition-all duration-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:border-gray-600 dark:text-gray-300">
+                            <a href={cert.link as string} target="_blank" rel="noopener noreferrer">
+                              View Certificate
+                            </a>
+                          </Button>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </motion.div>

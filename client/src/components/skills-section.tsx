@@ -1,4 +1,4 @@
-import { Code, Layers, Cloud, Brain, Globe, Smartphone, Zap, Target, TrendingUp } from "lucide-react";
+import { Code, Layers, Cloud, Brain, Globe, Smartphone, Zap, TrendingUp } from "lucide-react";
 import { SKILLS } from "@/lib/constants";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
@@ -243,15 +243,14 @@ export default function SkillsSection() {
                   animate={inView ? { opacity: 1 } : {}}
                   transition={{ duration: 0.5, delay: category.delay + 0.5 }}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-end">
                     <div className="flex items-center space-x-2">
-                      <Target className="h-4 w-4 text-gray-400" />
-                      <span className="text-sm text-gray-500 dark:text-gray-400">
-                        Expert Level
-                      </span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <TrendingUp className="h-4 w-4 text-green-500" />
+                      <div className="flex items-center">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        {category.title === "Cloud & DevOps" && (
+                          <TrendingUp className="h-4 w-4 text-green-500 -ml-1" />
+                        )}
+                      </div>
                       <span className="text-sm text-green-600 dark:text-green-400 font-medium">
                         Growing
                       </span>

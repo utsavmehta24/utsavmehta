@@ -111,7 +111,7 @@ export default function ProjectsSection() {
                   
                   {/* Overlay with gradient */}
                   <motion.div 
-                    className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                     initial={{ opacity: 0 }}
                     whileHover={{ opacity: 1 }}
                   />
@@ -253,7 +253,7 @@ export default function ProjectsSection() {
 
                 {/* Glowing border effect */}
                 <motion.div
-                  className="absolute inset-0 rounded-xl border-2 border-transparent"
+                  className="absolute inset-0 rounded-xl border-2 border-transparent pointer-events-none"
                   whileHover={{
                     borderColor: "rgba(59, 130, 246, 0.3)",
                     transition: { duration: 0.3 }
