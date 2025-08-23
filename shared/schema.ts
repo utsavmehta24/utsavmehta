@@ -8,3 +8,4 @@ export const insertContactMessageSchema = z.object({
 });
 
 export type InsertContactMessage = z.infer<typeof insertContactMessageSchema>;
+export type ContactMessage = InsertContactMessage & { id: string; createdAt: Date };

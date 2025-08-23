@@ -31,5 +31,4 @@ export class MemStorage implements IStorage {
   }
 }
 
-import { MongoDBStorage } from './storage.mongo';
-export const storage = new MongoDBStorage();
+export const storage = new MemStorage();
