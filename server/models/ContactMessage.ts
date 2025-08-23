@@ -1,5 +1,4 @@
 import mongoose from 'mongoose';
-import { type ContactMessage } from '@shared/schema';
 
 const contactMessageSchema = new mongoose.Schema({
   name: {
@@ -29,4 +28,4 @@ const contactMessageSchema = new mongoose.Schema({
   },
 });
 
-export const ContactMessageModel = mongoose.model<ContactMessage>('ContactMessage', contactMessageSchema);
+export const ContactMessageModel = mongoose.model('ContactMessage', contactMessageSchema);
