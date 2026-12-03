@@ -7,3 +7,6 @@ vite.config.ts.*
 .config
 .local
 .env
+.env.local
+.env.*.local
+.vercel

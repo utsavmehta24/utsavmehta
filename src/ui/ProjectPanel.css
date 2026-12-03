@@ -1,0 +1,170 @@
+/* Project detail panel: the only glass surface in the design. */
+.project-panel {
+  position: fixed;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: rgba(16, 22, 31, 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--color-deep-slate);
+  border-radius: 12px;
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  /* Mobile: bottom sheet above the progress rail. */
+  inset: auto 0.5rem 2.75rem 0.5rem;
+  max-height: 62vh;
+}
+
+@media (min-width: 1024px) {
+  .project-panel {
+    inset: 4.5rem auto 3.5rem clamp(1.25rem, 4vw, 3rem);
+    width: min(30rem, 42vw);
+    max-height: none;
+  }
+}
+
+.project-panel__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--color-deep-slate);
+  flex: none;
+}
+.project-panel__nav {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+.project-panel button,
+.project-panel a {
+  appearance: none;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--color-paper);
+  cursor: pointer;
+  text-decoration: none;
+  min-height: 2.25rem;
+}
+.project-panel button:hover,
+.project-panel a:hover {
+  color: var(--color-cryo);
+  border-color: var(--color-deep-slate);
+}
+.project-panel__close {
+  border-color: var(--color-deep-slate) !important;
+  color: var(--color-cryo) !important;
+}
+
+.project-panel__body {
+  padding: 1rem 1.25rem 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1 1 auto;
+  min-height: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.project-panel__count {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(201, 211, 208, 0.65);
+}
+.project-panel__title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 100;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--color-cryo);
+  outline: none;
+}
+.project-panel__tagline {
+  margin: 0 0 1rem;
+  color: var(--color-paper);
+}
+.project-panel h3 {
+  margin: 1.1rem 0 0.35rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--color-mineral);
+}
+.project-panel p {
+  margin: 0 0 0.5rem;
+}
+.project-panel ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.project-panel li {
+  margin-bottom: 0.3rem;
+}
+.project-panel__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 1.1rem 0 0;
+}
+.project-panel__metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.project-panel__metrics dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  color: var(--color-sodium);
+}
+.project-panel__metrics dt {
+  font-size: 0.72rem;
+  color: rgba(201, 211, 208, 0.75);
+}
+.project-panel__links {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.1rem 0 0 !important;
+}
+.project-panel__links a {
+  border-color: var(--color-deep-slate);
+  color: var(--color-cryo);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Tooltip for the hovered graph node (rendered by drei Html, so it lives outside the panel). */
+.graph-tip {
+  box-sizing: border-box;
+  max-width: 260px;
+  width: max-content;
+  padding: 0.5rem 0.7rem;
+  background: rgba(16, 22, 31, 0.92);
+  border: 1px solid var(--color-deep-slate);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--color-paper);
+  pointer-events: none;
+  user-select: none;
+  white-space: normal;
+}
+.graph-tip strong {
+  display: block;
+  color: var(--color-cryo);
+  font-weight: 600;
+  margin-bottom: 0.1rem;
+}
+.graph-tip span {
+  display: block;
+}

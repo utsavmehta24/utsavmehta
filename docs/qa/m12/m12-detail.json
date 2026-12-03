@@ -1,0 +1,668 @@
+{
+  "axeImmersive": [],
+  "logsImmersive": [
+    "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+    "warning: [.WebGL-0x4ddc0201da00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+  ],
+  "axeRecruiter": [],
+  "logsRecruiter": [],
+  "axeReduced": [],
+  "logsReduced": [
+    "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+    "warning: [.WebGL-0x317c00193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+  ],
+  "reduced": {
+    "state": "n/a",
+    "wdth": "100|",
+    "runningAnims": [],
+    "rm": true,
+    "canvas": [
+      1,
+      1
+    ]
+  },
+  "keyboard": [
+    {
+      "tag": "a",
+      "name": "Utsav Mehta",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "wordmark"
+    },
+    {
+      "tag": "button",
+      "name": "Ask my AI",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "text-action"
+    },
+    {
+      "tag": "button",
+      "name": "Recruiter mode",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "text-action"
+    },
+    {
+      "tag": "a",
+      "name": "Resume",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "text-action"
+    },
+    {
+      "tag": "button",
+      "name": "Explore the pipeline",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": "btn-primary"
+    },
+    {
+      "tag": "button",
+      "name": "PlacementRisk AI",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "RetailFlow",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Eco Raddi",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "SecOpsPulse",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Resume Analyzer",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Mini DevOps Pipeline",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "FundFlow",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "RefuTrack",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0.171074",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "TimeTable App v2.0",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Retail Store SQL",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Legal Aid Platform",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Customer Insights EDA",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Student Social Media Analytics",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Municipal Real Estate Portal",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "a",
+      "name": "Email",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0",
+      "cls": ""
+    },
+    {
+      "tag": "a",
+      "name": "LinkedIn",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0.030669",
+      "cls": ""
+    },
+    {
+      "tag": "a",
+      "name": "GitHub",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "a",
+      "name": "Resume",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "1 Ingest",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "2 Transform",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "3 Model",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "4 Serve",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": ""
+    },
+    {
+      "tag": "body"
+    },
+    {
+      "tag": "a",
+      "name": "Skip to content",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "skip-link"
+    },
+    {
+      "tag": "a",
+      "name": "Utsav Mehta",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "wordmark"
+    },
+    {
+      "tag": "button",
+      "name": "Ask my AI",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "text-action"
+    },
+    {
+      "tag": "button",
+      "name": "Recruiter mode",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "text-action"
+    },
+    {
+      "tag": "a",
+      "name": "Resume",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "text-action"
+    },
+    {
+      "tag": "button",
+      "name": "Explore the pipeline",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0",
+      "cls": "btn-primary"
+    },
+    {
+      "tag": "button",
+      "name": "PlacementRisk AI",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "RetailFlow",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0.171245",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Eco Raddi",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0.575232",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "SecOpsPulse",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Resume Analyzer",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Mini DevOps Pipeline",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "FundFlow",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "RefuTrack",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "TimeTable App v2.0",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Retail Store SQL",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Legal Aid Platform",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Customer Insights EDA",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Student Social Media Analytics",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Municipal Real Estate Portal",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "a",
+      "name": "Email",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0",
+      "cls": ""
+    },
+    {
+      "tag": "a",
+      "name": "LinkedIn",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0",
+      "cls": ""
+    },
+    {
+      "tag": "a",
+      "name": "GitHub",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0.98793",
+      "cls": ""
+    },
+    {
+      "tag": "a",
+      "name": "Resume",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "1 Ingest",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "2 Transform",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "3 Model",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "4 Serve",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Switch",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "mode-banner__primary"
+    },
+    {
+      "tag": "button",
+      "name": "Keep 3D",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "mode-banner__secondary"
+    },
+    {
+      "tag": "body"
+    },
+    {
+      "tag": "a",
+      "name": "Skip to content",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "skip-link"
+    },
+    {
+      "tag": "a",
+      "name": "Utsav Mehta",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "wordmark"
+    },
+    {
+      "tag": "button",
+      "name": "Ask my AI",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "text-action"
+    },
+    {
+      "tag": "button",
+      "name": "Recruiter mode",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "text-action"
+    },
+    {
+      "tag": "a",
+      "name": "Resume",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": null,
+      "cls": "text-action"
+    },
+    {
+      "tag": "button",
+      "name": "Explore the pipeline",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0",
+      "cls": "btn-primary"
+    },
+    {
+      "tag": "button",
+      "name": "PlacementRisk AI",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "RetailFlow",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0.720858",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Eco Raddi",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "0.994771",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "SecOpsPulse",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    },
+    {
+      "tag": "button",
+      "name": "Resume Analyzer",
+      "outline": "solid 2px",
+      "shadow": false,
+      "inView": true,
+      "colOpacity": "1",
+      "cls": ""
+    }
+  ],
+  "chatEsc": {
+    "opened": 1,
+    "focusedInput": "TEXTAREA",
+    "nextTab": "\n    \n      <p>\n        Utsav ",
+    "afterEsc": 0,
+    "focusReturnedTo": "Ask my AI"
+  },
+  "projectEls": [],
+  "noWebGL": {
+    "logs": [],
+    "text": "Skip to content\nUtsav Mehta\nAsk my AI\nRecruiter mode\nResume\nUtsav Mehta\n\nAnalyst at dentsu, building toward AI, data engineering and MLOps.\n\nExplore the pipeline\n\nIngest\n\nFoundations\n\nFour years of AI & Data Science: statistics and ML theory, then the engineering around them, databases, distributed systems and the cloud.\n\nDegree\nB.E. in Artificial Intelligence & Data Science\nInstitution\nDr. D.Y. P",
+    "h1": "Utsav Mehta",
+    "recruiter": false
+  },
+  "axeNoWebGL": [],
+  "mobileChat": {
+    "open": 1,
+    "closed": 0,
+    "logs": [
+      "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+      "warning: [.WebGL-0x70dc01f0aa00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "warning: [.WebGL-0x70dc0018e600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    ]
+  }
+}

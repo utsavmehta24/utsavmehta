@@ -1,0 +1,278 @@
+{
+  "url": "http://localhost:4318/?quality=high",
+  "timestamp": "2026-12-03T18:40:27.454Z",
+  "options": {
+    "progress": [
+      0,
+      0.15,
+      0.35,
+      0.6,
+      0.8,
+      1
+    ],
+    "fps": true,
+    "a11y": true,
+    "reducedMotion": false
+  },
+  "screenshots": [
+    "docs\\qa\\m12\\desktop-000.png",
+    "docs\\qa\\m12\\desktop-015.png",
+    "docs\\qa\\m12\\desktop-035.png",
+    "docs\\qa\\m12\\desktop-060.png",
+    "docs\\qa\\m12\\desktop-080.png",
+    "docs\\qa\\m12\\desktop-100.png",
+    "docs\\qa\\m12\\mobile-000.png",
+    "docs\\qa\\m12\\mobile-015.png",
+    "docs\\qa\\m12\\mobile-035.png",
+    "docs\\qa\\m12\\mobile-060.png",
+    "docs\\qa\\m12\\mobile-080.png",
+    "docs\\qa\\m12\\mobile-100.png"
+  ],
+  "consoleWarnings": [
+    {
+      "viewport": "desktop",
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+      "location": {
+        "url": "http://localhost:4318/assets/vendor-r3f-Oal8g8IP.js",
+        "line": 8,
+        "column": 53437,
+        "lineNumber": 8,
+        "columnNumber": 53437
+      }
+    },
+    {
+      "viewport": "mobile",
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+      "location": {
+        "url": "http://localhost:4318/assets/vendor-r3f-Oal8g8IP.js",
+        "line": 8,
+        "column": 53437,
+        "lineNumber": 8,
+        "columnNumber": 53437
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "fps": {
+    "durationMs": 4000,
+    "frameCount": 114,
+    "avgFrameMs": 35.2,
+    "p95FrameMs": 99.8,
+    "estimatedFps": 28.4
+  },
+  "a11y": {
+    "skipped": false,
+    "violations": []
+  },
+  "keyboardOrder": [
+    {
+      "step": 1,
+      "tag": "a",
+      "accessibleName": "Utsav Mehta"
+    },
+    {
+      "step": 2,
+      "tag": "button",
+      "accessibleName": "Ask my AI"
+    },
+    {
+      "step": 3,
+      "tag": "button",
+      "accessibleName": "Recruiter mode"
+    },
+    {
+      "step": 4,
+      "tag": "a",
+      "accessibleName": "Resume"
+    },
+    {
+      "step": 5,
+      "tag": "button",
+      "accessibleName": "Explore the pipeline"
+    },
+    {
+      "step": 6,
+      "tag": "button",
+      "accessibleName": "PlacementRisk AI"
+    },
+    {
+      "step": 7,
+      "tag": "button",
+      "accessibleName": "RetailFlow"
+    },
+    {
+      "step": 8,
+      "tag": "button",
+      "accessibleName": "Eco Raddi"
+    },
+    {
+      "step": 9,
+      "tag": "button",
+      "accessibleName": "SecOpsPulse"
+    },
+    {
+      "step": 10,
+      "tag": "button",
+      "accessibleName": "Resume Analyzer"
+    },
+    {
+      "step": 11,
+      "tag": "button",
+      "accessibleName": "Mini DevOps Pipeline"
+    },
+    {
+      "step": 12,
+      "tag": "button",
+      "accessibleName": "FundFlow"
+    },
+    {
+      "step": 13,
+      "tag": "button",
+      "accessibleName": "RefuTrack"
+    },
+    {
+      "step": 14,
+      "tag": "button",
+      "accessibleName": "TimeTable App v2.0"
+    },
+    {
+      "step": 15,
+      "tag": "button",
+      "accessibleName": "Retail Store SQL"
+    },
+    {
+      "step": 16,
+      "tag": "button",
+      "accessibleName": "Legal Aid Platform"
+    },
+    {
+      "step": 17,
+      "tag": "button",
+      "accessibleName": "Customer Insights EDA"
+    },
+    {
+      "step": 18,
+      "tag": "button",
+      "accessibleName": "Student Social Media Analytics"
+    },
+    {
+      "step": 19,
+      "tag": "button",
+      "accessibleName": "Municipal Real Estate Portal"
+    },
+    {
+      "step": 20,
+      "tag": "a",
+      "accessibleName": "Email"
+    },
+    {
+      "step": 21,
+      "tag": "a",
+      "accessibleName": "LinkedIn"
+    },
+    {
+      "step": 22,
+      "tag": "a",
+      "accessibleName": "GitHub"
+    },
+    {
+      "step": 23,
+      "tag": "a",
+      "accessibleName": "Resume"
+    },
+    {
+      "step": 24,
+      "tag": "button",
+      "accessibleName": "1 Ingest"
+    },
+    {
+      "step": 25,
+      "tag": "button",
+      "accessibleName": "2 Transform"
+    },
+    {
+      "step": 26,
+      "tag": "button",
+      "accessibleName": "3 Model"
+    },
+    {
+      "step": 27,
+      "tag": "button",
+      "accessibleName": "4 Serve"
+    },
+    {
+      "step": 28,
+      "tag": "body",
+      "accessibleName": "(document)"
+    },
+    {
+      "step": 29,
+      "tag": "a",
+      "accessibleName": "Skip to content"
+    },
+    {
+      "step": 30,
+      "tag": "a",
+      "accessibleName": "Utsav Mehta"
+    },
+    {
+      "step": 31,
+      "tag": "button",
+      "accessibleName": "Ask my AI"
+    },
+    {
+      "step": 32,
+      "tag": "button",
+      "accessibleName": "Recruiter mode"
+    },
+    {
+      "step": 33,
+      "tag": "a",
+      "accessibleName": "Resume"
+    },
+    {
+      "step": 34,
+      "tag": "button",
+      "accessibleName": "Explore the pipeline"
+    },
+    {
+      "step": 35,
+      "tag": "button",
+      "accessibleName": "PlacementRisk AI"
+    },
+    {
+      "step": 36,
+      "tag": "button",
+      "accessibleName": "RetailFlow"
+    },
+    {
+      "step": 37,
+      "tag": "button",
+      "accessibleName": "Eco Raddi"
+    },
+    {
+      "step": 38,
+      "tag": "button",
+      "accessibleName": "SecOpsPulse"
+    },
+    {
+      "step": 39,
+      "tag": "button",
+      "accessibleName": "Resume Analyzer"
+    },
+    {
+      "step": 40,
+      "tag": "button",
+      "accessibleName": "Mini DevOps Pipeline"
+    }
+  ],
+  "secretScan": {
+    "scanned": true,
+    "filesScanned": 23,
+    "matches": []
+  }
+}
