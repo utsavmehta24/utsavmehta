@@ -5,7 +5,7 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  background: rgba(16, 22, 31, 0.82);
+  background: rgba(244, 242, 251, 0.82);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border: 1px solid var(--color-deep-slate);
@@ -76,7 +76,7 @@
   margin: 0 0 0.35rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: rgba(201, 211, 208, 0.65);
+  color: rgba(21, 19, 43, 0.65);
 }
 .project-panel__title {
   margin: 0 0 0.4rem;
@@ -128,7 +128,7 @@
 }
 .project-panel__metrics dt {
   font-size: 0.72rem;
-  color: rgba(201, 211, 208, 0.75);
+  color: rgba(21, 19, 43, 0.75);
 }
 .project-panel__links {
   display: flex;
@@ -148,7 +148,7 @@
   max-width: 260px;
   width: max-content;
   padding: 0.5rem 0.7rem;
-  background: rgba(16, 22, 31, 0.92);
+  background: rgba(244, 242, 251, 0.92);
   border: 1px solid var(--color-deep-slate);
   border-radius: 6px;
   font-family: var(--font-body);

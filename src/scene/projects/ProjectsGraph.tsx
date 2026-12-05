@@ -2,13 +2,14 @@
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
-import { Billboard, Html, Text } from '@react-three/drei';
+import { Billboard, Text } from '@react-three/drei';
 import { TEXT_FONT } from '../fonts';
 import { PROJECTS, type ProjectDomain } from '@/data/profile';
 import { useStore, type FocusTarget } from '@/state/store';
-import { STAGE_PROGRESS } from '../world';
+import { STAGE_ANCHORS, STAGE_PROGRESS } from '../world';
 import GraphEdges from './GraphEdges';
 import Lineage from './Lineage';
+import NodeLabels from './NodeLabels';
 import { DOMAIN_COLOR, SODIUM, getLayout, selectionFocus } from './layout';
 import { graphState } from './state';
 import vert from '@/shaders/graph-node.vert.glsl?raw';
@@ -18,8 +19,8 @@ import edgeFrag from '@/shaders/graph-node-edge.frag.glsl?raw';
 
 const DOMAINS: ProjectDomain[] = ['ml', 'data', 'analytics', 'devops', 'fullstack'];
 const SHOW_FROM = STAGE_PROGRESS.model[0] - 0.1;
-const SHOW_TO = STAGE_PROGRESS.model[1] + 0.08;
-const BASE_SIZE = 0.4;
+const SHOW_TO = STAGE_PROGRESS.model[1] + 0.01;
+const BASE_SIZE = 0.5;
 const FEATURED_SIZE = BASE_SIZE * 1.5;
 const DIM = 0.35;
 
@@ -76,12 +77,12 @@ function FocusLabel({ title, position }: { title: string; position: [number, num
         ref={ref}
         font={TEXT_FONT}
         fontSize={0.3}
-        color="#F2F6F4"
+        color="#15132B"
         anchorX="center"
         anchorY="top"
         fillOpacity={0}
         outlineWidth={0.03}
-        outlineColor="#10161F"
+        outlineColor="#F4F2FB"
         outlineOpacity={0}
         maxWidth={5}
         textAlign="center"
@@ -95,16 +96,14 @@ function FocusLabel({ title, position }: { title: string; position: [number, num
 /** MODEL stage: projects as a force-directed 3D graph with upstream lineage. */
 export default function ProjectsGraph() {
   const layout = useMemo(() => getLayout(), []);
-  const hoveredNodeId = useStore((s) => s.hoveredNodeId);
   const selectedProjectId = useStore((s) => s.selectedProjectId);
   const focusNodeIds = useStore((s) => s.focusNodeIds);
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
 
   const groupRef = useRef<THREE.Group>(null);
-  const tipRef = useRef<THREE.Group>(null);
-  const tipDivRef = useRef<HTMLDivElement>(null);
-  const tipProj = useMemo(() => new THREE.Vector3(), []);
+  // Eases to 0 once the page copy has moved on to Serve, so the map never hangs over it.
+  const stageFade = useRef(1);
   const interactive = useRef(false);
 
   // ---- instanced meshes, one per domain (distinct geometry + colour each)
@@ -126,7 +125,7 @@ export default function ProjectsGraph() {
         transparent: true,
         depthWrite: false,
         side: THREE.DoubleSide,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
         uniforms: {
           uColor: { value: DOMAIN_COLOR[domain] },
           uRim: { value: SODIUM },
@@ -151,7 +150,7 @@ export default function ProjectsGraph() {
         fragmentShader: edgeFrag,
         transparent: true,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
         uniforms: {
           uColor: { value: DOMAIN_COLOR[domain] },
           uRim: { value: SODIUM },
@@ -328,7 +327,16 @@ export default function ProjectsGraph() {
     if (!group) return;
     const st = useStore.getState();
     const p = st.progress;
-    const inRange = p >= SHOW_FROM && p <= SHOW_TO;
+    // As the camera leaves for Serve the map fades out instead of being flown through.
+    const leave = THREE.MathUtils.clamp(
+      (camera.position.z - (STAGE_ANCHORS.model.z + 16)) / 7,
+      0,
+      1,
+    );
+    const past = st.stage === 'serve' || st.stage === 'contact';
+    stageFade.current = THREE.MathUtils.damp(stageFade.current, past ? 0 : 1, 14, delta);
+    const fade = leave * stageFade.current;
+    const inRange = p >= SHOW_FROM && p <= SHOW_TO && fade > 0.02;
     const vis = inRange || st.selectedProjectId !== null || st.focusNodeIds.length > 0;
     group.visible = vis;
     graphState.visible = vis;
@@ -446,7 +454,8 @@ export default function ProjectsGraph() {
         dummy.updateMatrix();
         dm.mesh.setMatrixAt(slot.inst, dummy.matrix);
         const arr = dm.state.array as Float32Array;
-        arr[slot.inst * 2] = anim.bri[i];
+        arr[slot.inst * 2] =
+          anim.bri[i] * (st.selectedProjectId || st.focusNodeIds.length ? 1 : fade);
         arr[slot.inst * 2 + 1] = anim.rim[i] * pulse;
       }
       for (const dm of domainMeshes) {
@@ -454,25 +463,6 @@ export default function ProjectsGraph() {
         dm.state.needsUpdate = true;
       }
       anim.dirty = moving;
-    }
-
-    // Tooltip follows the hovered node.
-    const tip = tipRef.current;
-    if (tip && st.hoveredNodeId) {
-      const hi = layout.indexById[st.hoveredNodeId];
-      if (hi !== undefined) {
-        const node = layout.nodes[hi];
-        tip.position.set(node.position[0], node.position[1], node.position[2]);
-        // Flip to the left of the node when it sits in the right ~30% of the screen.
-        const div = tipDivRef.current;
-        if (div) {
-          tipProj.fromArray(node.position).project(camera);
-          const flip = tipProj.x > 0.4;
-          div.style.transform = flip
-            ? 'translate(calc(-100% - 44px), -50%)'
-            : 'translate(-50%, calc(-100% - 44px))';
-        }
-      }
     }
   });
 
@@ -508,11 +498,6 @@ export default function ProjectsGraph() {
     [domainMeshes, layout],
   );
 
-  const [tipProject, tipVisible] = useMemo(() => {
-    const p = PROJECTS.find((x) => x.id === hoveredNodeId);
-    return [p, !!p && selectedProjectId !== hoveredNodeId] as const;
-  }, [hoveredNodeId, selectedProjectId]);
-
   return (
     <group ref={groupRef} visible={false}>
       {domainMeshes.map((dm, i) => (
@@ -523,6 +508,7 @@ export default function ProjectsGraph() {
       ))}
       <GraphEdges glow={anim.edgeGlow} />
       <Lineage />
+      <NodeLabels />
       {focusNodeIds.map((id) => {
         const i = layout.indexById[id];
         const project = PROJECTS.find((x) => x.id === id);
@@ -533,16 +519,6 @@ export default function ProjectsGraph() {
           </Suspense>
         );
       })}
-      <group ref={tipRef}>
-        {tipProject && tipVisible && (
-          <Html pointerEvents="none" zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
-            <div ref={tipDivRef} className="graph-tip" role="presentation">
-              <strong>{tipProject.title}</strong>
-              <span>{tipProject.tagline}</span>
-            </div>
-          </Html>
-        )}
-      </group>
     </group>
   );
 }

@@ -74,7 +74,7 @@ export default function GraphEdges({ glow }: { glow: Float32Array }) {
       fragmentShader: frag,
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
       defines: { EDGE_COUNT: Math.max(1, edges.length) },
       uniforms: {
         uTime: { value: 0 },
@@ -91,7 +91,7 @@ export default function GraphEdges({ glow }: { glow: Float32Array }) {
   const lineMaterial = useMemo(
     () =>
       new THREE.LineBasicMaterial({
-        color: '#C9D3D0',
+        color: '#5B5790',
         transparent: true,
         opacity: 0.12,
         depthWrite: false,

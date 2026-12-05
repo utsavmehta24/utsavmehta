@@ -55,7 +55,7 @@ export default function Lineage() {
       fragmentShader: frag,
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
       uniforms: {
         uTime: { value: 0 },
         uScale: { value: 1000 },
@@ -179,7 +179,7 @@ export default function Lineage() {
           font={TEXT_FONT}
           ref={moreRef}
           fontSize={0.2}
-          color="#C9D3D0"
+          color="#3A3858"
           anchorX="center"
           anchorY="top"
           renderOrder={6}

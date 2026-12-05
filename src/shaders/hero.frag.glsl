@@ -18,6 +18,8 @@ void main() {
 
   vec3 rest = mix(uCryo, uSodium, vEdge * 0.55);
   vec3 col = mix(rest, uSodium, clamp(vDissolve * 1.4, 0.0, 1.0));
-  gl_FragColor = vec4(min(col * uIntensity * vLuma * (1.0 + vHot * 1.4), vec3(0.92)), min(soft * vAlpha, 0.8) * uFade);
+  // Light theme: solid ink dots, warming to blue at the edges and as the name dissolves.
+  float a = clamp(soft * vAlpha * 1.6, 0.0, 1.0) * uFade * clamp(vLuma * 1.4, 0.35, 1.0);
+  gl_FragColor = vec4(col * (1.0 - vHot * 0.2), a);
   #include <colorspace_fragment>
 }

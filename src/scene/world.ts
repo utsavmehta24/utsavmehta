@@ -39,16 +39,27 @@ const CAMERA_OFFSET = new THREE.Vector3(0, 3.6, 16);
  */
 const LOOK_OFFSET = new THREE.Vector3(-3.6, 0, 0);
 
+/**
+ * MODEL pulls the camera well back and looks almost at the graph centre, so the labelled
+ * project map fills the whole viewport instead of a corner of it.
+ */
+const STAGE_CAMERA_OFFSET: Partial<Record<Stage, THREE.Vector3>> = {
+  model: new THREE.Vector3(0, 1.2, 25),
+};
+const STAGE_LOOK_OFFSET: Partial<Record<Stage, THREE.Vector3>> = {
+  model: new THREE.Vector3(-0.6, -0.8, 0),
+};
+
 const anchorList = STAGE_ORDER.map((s) => STAGE_ANCHORS[s]);
 
 export const cameraPath = new THREE.CatmullRomCurve3(
-  anchorList.map((a) => a.clone().add(CAMERA_OFFSET)),
+  STAGE_ORDER.map((s) => STAGE_ANCHORS[s].clone().add(STAGE_CAMERA_OFFSET[s] ?? CAMERA_OFFSET)),
   false,
   'centripetal',
 );
 
 export const lookPath = new THREE.CatmullRomCurve3(
-  anchorList.map((a) => a.clone().add(LOOK_OFFSET)),
+  STAGE_ORDER.map((s) => STAGE_ANCHORS[s].clone().add(STAGE_LOOK_OFFSET[s] ?? LOOK_OFFSET)),
   false,
   'centripetal',
 );
@@ -69,20 +80,35 @@ const ANCHOR_PROGRESS: number[] = STAGE_ORDER.map((s, i) => {
 });
 
 /**
- * Maps scroll progress to the curve parameter t. Piecewise linear so the camera reaches each
- * anchor at the middle of its stage. Control points of a CatmullRomCurve3 sit at t = i / (n - 1).
+ * How long (in scroll progress) the camera holds still at each anchor. The holds give every stage
+ * a calm moment to be read; without them the camera never stops between stages.
+ */
+const ANCHOR_HOLD: Record<Stage, number> = {
+  hero: 0.02,
+  ingest: 0.035,
+  transform: 0.05,
+  model: 0.08,
+  serve: 0.035,
+  contact: 0.05,
+};
+
+/**
+ * Maps scroll progress to the curve parameter t. The camera holds at each anchor for
+ * ANCHOR_HOLD either side of the stage's middle, and eases (smoothstep) between holds.
+ * Control points of a CatmullRomCurve3 sit at t = i / (n - 1).
  */
 export function progressToCurveT(p: number): number {
   const n = ANCHOR_PROGRESS.length;
-  if (p <= 0) return 0;
-  if (p >= ANCHOR_PROGRESS[n - 1]) return 1;
-  for (let i = 1; i < n; i++) {
-    if (p <= ANCHOR_PROGRESS[i]) {
-      const a = ANCHOR_PROGRESS[i - 1];
-      const b = ANCHOR_PROGRESS[i];
-      const local = (p - a) / (b - a);
-      // Ease inside each leg so the camera lingers at anchors.
-      const eased = local * local * (3 - 2 * local) * 0.5 + local * 0.5;
+  const holdStart = (i: number) => (i === 0 ? 0 : ANCHOR_PROGRESS[i] - ANCHOR_HOLD[STAGE_ORDER[i]]);
+  const holdEnd = (i: number) =>
+    i === n - 1 ? 1 : ANCHOR_PROGRESS[i] + ANCHOR_HOLD[STAGE_ORDER[i]];
+  for (let i = 0; i < n; i++) {
+    if (p <= holdEnd(i)) {
+      if (i === 0 || p >= holdStart(i)) return i / (n - 1);
+      const a = holdEnd(i - 1);
+      const b = holdStart(i);
+      const local = Math.min(1, Math.max(0, (p - a) / (b - a)));
+      const eased = local * local * (3 - 2 * local);
       return (i - 1 + eased) / (n - 1);
     }
   }

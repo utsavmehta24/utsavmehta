@@ -1,15 +1,4 @@
 import * as THREE from 'three';
-import {
-  forceCenter,
-  forceCollide,
-  forceLink,
-  forceManyBody,
-  forceSimulation,
-  forceX,
-  forceY,
-  forceZ,
-} from 'd3-force-3d';
-import type { SimNode } from 'd3-force-3d';
 import { PROJECTS, SKILLS, type ProjectDomain, type SkillDomain } from '@/data/profile';
 import { STAGE_ANCHORS } from '../world';
 import type { Vec3Tuple } from '@/state/store';
@@ -26,20 +15,21 @@ export function mulberry32(seed: number): () => number {
   };
 }
 
-export const GRAPH_RADIUS = 5.2;
-const Z_FLATTEN = 0.6;
-const TICKS = 300;
-/** Nudge right so the left nodes stay clear of the DOM text column (the camera looks left of the anchor). */
-const X_BIAS = 1.2;
+/**
+ * The project map is laid out as labelled islands, one per domain, in three columns. Every node
+ * carries a readable card to its right, so positions are chosen for legibility first: no card
+ * overlaps another at 1280px and up. Depth (z) varies per node so the scene still reads as 3D.
+ */
+const COLUMNS: ProjectDomain[][] = [['ml', 'devops'], ['data', 'fullstack'], ['analytics']];
+const COLUMN_X = [-2.9, 3.4, 9.7];
+const TOP_Y = 6.4;
+const REGION_GAP = 1.3;
+const ISLAND_GAP = 1.1;
+const ROW = 1.85;
+const ROW_FEATURED = 2.5;
 
-/** Loose neighbourhood centres for each domain (before scaling). */
-const DOMAIN_ANCHOR: Record<ProjectDomain, [number, number, number]> = {
-  ml: [-5, 2.5, 0],
-  data: [4.5, 3, 0],
-  analytics: [5.5, -3, 0],
-  devops: [-3, -4, 0],
-  fullstack: [0, 0.5, -3],
-};
+/** Where each domain's region label sits (world space). */
+export const REGION_LABEL_POS: Partial<Record<ProjectDomain, Vec3Tuple>> = {};
 
 export interface GraphNode {
   id: string;
@@ -85,65 +75,37 @@ export function getLayout(): GraphLayout {
     }
   });
 
-  const simNodes: SimNode[] = PROJECTS.map((p) => ({ id: p.id, domain: p.domain }));
-  const links = edges.map((e) => ({ source: e.a, target: e.b }));
-
-  const realRandom = Math.random;
-  Math.random = mulberry32(0x5eed5);
-  try {
-    const sim = forceSimulation(simNodes, 3)
-      .force('link', forceLink(links).distance(5).strength(0.4))
-      .force('charge', forceManyBody().strength(-110))
-      .force('center', forceCenter(0, 0, 0))
-      .force('collide', forceCollide(2.6))
-      .force(
-        'dx',
-        forceX()
-          .x((d: SimNode) => DOMAIN_ANCHOR[d.domain as ProjectDomain][0])
-          .strength(0.07),
-      )
-      .force(
-        'dy',
-        forceY()
-          .y((d: SimNode) => DOMAIN_ANCHOR[d.domain as ProjectDomain][1])
-          .strength(0.07),
-      )
-      .force(
-        'dz',
-        forceZ()
-          .z((d: SimNode) => DOMAIN_ANCHOR[d.domain as ProjectDomain][2])
-          .strength(0.07),
-      )
-      .stop();
-    for (let i = 0; i < TICKS; i++) sim.tick();
-  } finally {
-    Math.random = realRandom;
-  }
-
-  // ~9 units wide (GRAPH_RADIUS), never taller than the frame allows (an ellipsoid); Z is flattened (x0.6) so it reads from the camera.
-  let mx = 0.0001;
-  let my = 0.0001;
-  for (const n of simNodes) {
-    mx = Math.max(mx, Math.abs(n.x ?? 0));
-    my = Math.max(my, Math.abs(n.y ?? 0));
-  }
-  const sx = GRAPH_RADIUS / mx;
-  const sy = Math.min(sx, (GRAPH_RADIUS * 0.62) / my);
   const anchor = STAGE_ANCHORS.model;
+  const pos: Vec3Tuple[] = new Array(PROJECTS.length);
+  COLUMNS.forEach((domains, ci) => {
+    let y = TOP_Y;
+    domains.forEach((domain, di) => {
+      if (di > 0) y -= ISLAND_GAP;
+      REGION_LABEL_POS[domain] = [anchor.x + COLUMN_X[ci] - 0.5, anchor.y + y, anchor.z];
+      y -= REGION_GAP;
+      // Featured first, then the rest, each in data order.
+      const members = PROJECTS.map((p, i) => ({ p, i }))
+        .filter(({ p }) => p.domain === domain)
+        .sort((a, b) => Number(b.p.featured) - Number(a.p.featured));
+      members.forEach(({ p, i }, k) => {
+        const z = Math.sin(i * 2.3 + ci) * 0.45;
+        const wobble = (k % 2 === 0 ? 0 : 0.35) * (ci === 2 ? 1 : 0.5);
+        pos[i] = [anchor.x + COLUMN_X[ci] + wobble, anchor.y + y - 0.2, anchor.z + z];
+        y -= p.featured ? ROW_FEATURED : ROW;
+      });
+    });
+  });
 
   let radius = 0;
+  const center = new THREE.Vector3(anchor.x + COLUMN_X[1], anchor.y, anchor.z);
   const nodes: GraphNode[] = PROJECTS.map((p, i) => {
-    const s = simNodes[i];
-    const x = (s.x ?? 0) * sx;
-    const y = (s.y ?? 0) * sy;
-    const z = (s.z ?? 0) * sy * Z_FLATTEN;
-    radius = Math.max(radius, Math.hypot(x, y, z));
+    radius = Math.max(radius, center.distanceTo(new THREE.Vector3(...pos[i])));
     return {
       id: p.id,
       index: i,
       domain: p.domain,
       featured: p.featured,
-      position: [x + anchor.x + X_BIAS, y + anchor.y, z + anchor.z] as Vec3Tuple,
+      position: pos[i],
       skillIds: p.skillIds,
     };
   });
@@ -154,22 +116,30 @@ export function getLayout(): GraphLayout {
 
 /* ------------------------------------------------------------------ colours */
 
-export const DOMAIN_COLOR: Record<ProjectDomain, THREE.Color> = {
-  ml: new THREE.Color('#F2F6F4'),
-  data: new THREE.Color('#8CC7B5'),
-  analytics: new THREE.Color('#B8E0D2'),
-  devops: new THREE.Color('#FF9F43'),
-  fullstack: new THREE.Color('#D9823A'),
+export const DOMAIN_HEX: Record<ProjectDomain, string> = {
+  ml: '#3D6BFF',
+  data: '#2DE2E6',
+  analytics: '#B8F35A',
+  devops: '#FFC24B',
+  fullstack: '#A78BFA',
 };
 
-export const SODIUM = new THREE.Color('#FF9F43');
+export const DOMAIN_COLOR: Record<ProjectDomain, THREE.Color> = {
+  ml: new THREE.Color(DOMAIN_HEX.ml),
+  data: new THREE.Color(DOMAIN_HEX.data),
+  analytics: new THREE.Color(DOMAIN_HEX.analytics),
+  devops: new THREE.Color(DOMAIN_HEX.devops),
+  fullstack: new THREE.Color(DOMAIN_HEX.fullstack),
+};
+
+export const SODIUM = new THREE.Color('#3D6BFF');
 
 const SKILL_DOMAIN_COLOR: Record<SkillDomain, THREE.Color> = {
-  ml: new THREE.Color('#F2F6F4'),
-  data: new THREE.Color('#8CC7B5'),
-  mlops: new THREE.Color('#FF9F43'),
-  cloud: new THREE.Color('#B8E0D2'),
-  web: new THREE.Color('#C9D3D0'),
+  ml: new THREE.Color('#3D6BFF'),
+  data: new THREE.Color('#2DE2E6'),
+  mlops: new THREE.Color('#FFC24B'),
+  cloud: new THREE.Color('#7AA2FF'),
+  web: new THREE.Color('#A78BFA'),
 };
 
 const skillById = new Map(SKILLS.map((s) => [s.id, s]));

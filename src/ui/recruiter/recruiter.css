@@ -1,10 +1,10 @@
-/* Recruiter Mode: a fast 2D document. Night-slate, paper text, sodium for links and focus. */
+/* Recruiter Mode: a fast 2D document. Light background, ink text, electric blue for links and focus. */
 .rv {
-  --rv-ink: #f2f6f4;
-  --rv-text: #c9d3d0;
-  --rv-muted: #9aa8a4; /* 6.9:1 on #10161f */
-  --rv-sodium: #ff9f43;
-  --rv-line: rgba(201, 211, 208, 0.18);
+  --rv-ink: #15132b;
+  --rv-text: #423f63;
+  --rv-muted: #5f5c80; /* about 5.6:1 on the light background */
+  --rv-sodium: #2446e0;
+  --rv-line: rgba(21, 19, 43, 0.18);
   max-width: 68rem;
   margin: 0 auto;
   padding: 6rem clamp(1.25rem, 4vw, 3rem) 5rem;
@@ -90,13 +90,13 @@
   display: inline-block;
   padding: 0.55rem 1rem;
   background: var(--rv-sodium);
-  color: #10161f;
+  color: #15132b;
   font-weight: 600;
   text-decoration: none;
 }
 .rv .rv-button:hover {
   background: var(--rv-ink);
-  color: #10161f;
+  color: #15132b;
 }
 
 /* Section: label column plus content column on wide screens */
@@ -295,10 +295,10 @@
 
 /* Deliberate placeholders stay visible during review */
 mark.todo {
-  background: rgba(255, 159, 67, 0.14);
-  color: #f2f6f4;
+  background: rgba(61, 107, 255, 0.14);
+  color: #15132b;
   padding: 0 0.2em;
-  border-bottom: 1px dashed #ff9f43;
+  border-bottom: 1px dashed #3d6bff;
 }
 
 /* Low-tier suggestion banner */
@@ -319,10 +319,10 @@ mark.todo {
   gap: 0.75rem 1.5rem;
   max-width: 44rem;
   padding: 0.85rem 1.1rem;
-  background: #1a2330;
-  border: 1px solid rgba(201, 211, 208, 0.25);
-  border-left: 3px solid #ff9f43;
-  color: #f2f6f4;
+  background: #ffffff;
+  border: 1px solid rgba(21, 19, 43, 0.25);
+  border-left: 3px solid #3d6bff;
+  color: #15132b;
   font-size: 0.9rem;
 }
 .mode-banner p {
@@ -341,14 +341,14 @@ mark.todo {
   cursor: pointer;
 }
 .mode-banner__primary {
-  background: #ff9f43;
-  color: #10161f;
-  border: 1px solid #ff9f43;
+  background: #3d6bff;
+  color: #15132b;
+  border: 1px solid #3d6bff;
 }
 .mode-banner__secondary {
   background: none;
-  color: #f2f6f4;
-  border: 1px solid rgba(201, 211, 208, 0.4);
+  color: #15132b;
+  border: 1px solid rgba(21, 19, 43, 0.4);
 }
 
 @media print {

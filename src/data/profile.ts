@@ -19,6 +19,15 @@ export type SkillDomain = 'ml' | 'data' | 'mlops' | 'cloud' | 'web';
 /** Project domain decides the node's place on the sodium → mineral → cryo color ramp. */
 export type ProjectDomain = 'ml' | 'data' | 'analytics' | 'devops' | 'fullstack';
 
+/** Labels and the node shape for each project domain (shown in the graph legend and on node cards). */
+export const PROJECT_DOMAINS: Record<ProjectDomain, { label: string; shape: string }> = {
+  ml: { label: 'Machine learning & AI', shape: 'Icosahedron' },
+  data: { label: 'Data engineering', shape: 'Cylinder' },
+  analytics: { label: 'Analytics & BI', shape: 'Dodecahedron' },
+  devops: { label: 'DevOps & MLOps', shape: 'Knot' },
+  fullstack: { label: 'Full-stack apps', shape: 'Cube' },
+};
+
 export interface Link {
   label: string;
   href: string;
@@ -730,7 +739,7 @@ export const STAGES: Record<Stage, { label: string; heading: string; body: strin
   model: {
     label: 'Model',
     heading: 'Things I built',
-    body: 'Each node is a project. Hover to see what fed it; open one for the problem, the build and the result.',
+    body: 'Sixteen projects, grouped and coloured by the kind of work. Hover one to light up the projects that share its skills; open a card for the problem, the build and the result.',
   },
   serve: {
     label: 'Serve',

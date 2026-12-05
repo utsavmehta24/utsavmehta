@@ -19,5 +19,10 @@ void main() {
   float ripple = exp(-pow((r - fract(uClock * 0.2)) * 12.0, 2.0)) * 0.07;
   float a = (rim * 0.4 + gate * 0.16 + grid + 0.03 * (1.0 - r) + ripple) * (1.0 + 0.6 * uPressure);
   gl_FragColor = vec4(uColor, a * uFade);
+  // Light theme: turn additive glow into coloured ink (hue at full value, coverage from intensity).
+  {
+    float m_ = max(max(gl_FragColor.r, gl_FragColor.g), gl_FragColor.b);
+    gl_FragColor = vec4(gl_FragColor.rgb / max(m_, 1e-4) * 0.86, clamp(m_ * gl_FragColor.a * 1.5, 0.0, 1.0));
+  }
   #include <colorspace_fragment>
 }

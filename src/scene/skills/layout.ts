@@ -10,11 +10,11 @@ const CORRIDOR_RADIUS = 2.1;
 
 /** Domain star colors within the palette, scaled for controlled luminance under bloom. */
 const DOMAIN_RGB: Record<SkillDomain, { hex: string; base: number; core: number }> = {
-  ml: { hex: '#F2F6F4', base: 0.68, core: 1.04 },
-  data: { hex: '#8CC7B5', base: 0.78, core: 1.15 },
-  mlops: { hex: '#B8E0D2', base: 0.74, core: 1.08 },
-  cloud: { hex: '#C9D3D0', base: 0.44, core: 0.7 },
-  web: { hex: '#9FB6B0', base: 0.62, core: 0.95 },
+  ml: { hex: '#3D6BFF', base: 0.8, core: 1.15 },
+  data: { hex: '#2DE2E6', base: 0.78, core: 1.15 },
+  mlops: { hex: '#FFC24B', base: 0.78, core: 1.1 },
+  cloud: { hex: '#7AA2FF', base: 0.78, core: 1.1 },
+  web: { hex: '#A78BFA', base: 0.8, core: 1.1 },
 };
 
 /**

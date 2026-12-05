@@ -17,8 +17,8 @@ const PULSE_SIZE = 6.2;
 const PARTICLE_COUNT: Record<Quality, number> = { high: 420, medium: 320, low: 200 };
 const RING_SEGMENTS: Record<Quality, number> = { high: 128, medium: 96, low: 64 };
 
-const SODIUM = '#FF9F43';
-const CRYO = '#F2F6F4';
+const SODIUM = '#3D6BFF';
+const CRYO = '#3B2F8F';
 
 /** Orient the local XY plane so its +Z normal faces back along the arriving camera path. */
 const PLANE_QUATERNION = new THREE.Quaternion().setFromUnitVectors(
@@ -117,7 +117,7 @@ export default function Contact() {
         fragmentShader: particlesFrag,
         transparent: true,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
         toneMapped: false,
         uniforms: {
           uTime: { value: 0 },
@@ -141,7 +141,7 @@ export default function Contact() {
         fragmentShader: pulseFrag,
         transparent: true,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
         toneMapped: false,
         uniforms: {
           uTime: { value: 0 },

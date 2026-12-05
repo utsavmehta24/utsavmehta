@@ -3,10 +3,10 @@ import { TIMELINE, type Milestone } from '@/data/profile';
 import type { Quality } from '@/state/store';
 import { STAGE_PROGRESS, cameraPath, lookPath, progressToCurveT } from '@/scene/world';
 
-export const COLOR_MINERAL = '#8CC7B5';
-export const COLOR_SODIUM = '#FF9F43';
-export const COLOR_CRYO = '#F2F6F4';
-export const COLOR_PAPER = '#C9D3D0';
+export const COLOR_MINERAL = '#2DE2E6';
+export const COLOR_SODIUM = '#3D6BFF';
+export const COLOR_CRYO = '#3B2F8F';
+export const COLOR_PAPER = '#5B5790';
 export const HIDE_BEFORE = STAGE_PROGRESS.serve[0] - 0.08;
 
 const LINE_SAMPLES = 15;
@@ -63,7 +63,7 @@ export function smoothstep01(x: number): number {
 
 /** 1 while the serve stage is on screen, fading to 0 as the camera moves on to contact (so it never flies through markers). */
 export function outFade(progress: number): number {
-  return 1 - smoothstep01((progress - (STAGE_PROGRESS.serve[1] - 0.06)) / 0.05);
+  return 1 - smoothstep01((progress - (STAGE_PROGRESS.serve[1] - 0.065)) / 0.035);
 }
 
 export function smoothstep(edge0: number, edge1: number, x: number): number {

@@ -7,5 +7,10 @@ void main() {
   if (d > 1.0) discard;
   float core = smoothstep(1.0, 0.0, d);
   gl_FragColor = vec4(vColor * (0.8 + 0.8 * core * core), vAlpha * core);
+  // Light theme: turn additive glow into coloured ink (hue at full value, coverage from intensity).
+  {
+    float m_ = max(max(gl_FragColor.r, gl_FragColor.g), gl_FragColor.b);
+    gl_FragColor = vec4(gl_FragColor.rgb / max(m_, 1e-4) * 0.86, clamp(m_ * gl_FragColor.a * 1.5, 0.0, 1.0));
+  }
   #include <colorspace_fragment>
 }

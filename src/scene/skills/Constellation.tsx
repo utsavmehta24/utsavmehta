@@ -209,8 +209,8 @@ export default function Constellation() {
 
     const live = liveRef.current;
     const { progress, reducedMotion, quality, hoveredNodeId, focusNodeIds } = useStore.getState();
-    const minP = STAGE_PROGRESS.transform[0] - 0.1;
-    const maxP = STAGE_PROGRESS.transform[1] + 0.1;
+    const minP = STAGE_PROGRESS.transform[0] - 0.06;
+    const maxP = STAGE_PROGRESS.transform[1] - 0.04;
     const visible = progress >= minP && progress <= maxP;
     root.visible = visible;
 
@@ -384,7 +384,8 @@ export default function Constellation() {
     }
 
     // Domain labels step back once the MODEL stage copy takes over the screen.
-    const labelFade = 1 - smoothstep(0.43, 0.48, progress);
+    // On phones and tablets the skill list already names every group, and the 3D labels would sit on it.
+    const labelFade = gl.domElement.clientWidth < 1024 ? 0 : 1 - smoothstep(0.43, 0.48, progress);
     for (let i = 0; i < labelRefs.current.length; i++) {
       const lbl = labelRefs.current[i];
       if (lbl) {
@@ -440,11 +441,11 @@ export default function Constellation() {
               }}
               font={TEXT_FONT}
               fontSize={0.3}
-              color="#C9D3D0"
+              color="#3A3858"
               anchorX="center"
               anchorY="bottom"
               outlineWidth={0.02}
-              outlineColor="#10161F"
+              outlineColor="#F4F2FB"
             >
               {cluster.label}
             </Text>
@@ -462,26 +463,26 @@ export default function Constellation() {
             <Text
               font={TEXT_FONT}
               fontSize={0.3}
-              color="#F2F6F4"
+              color="#15132B"
               anchorX="center"
               anchorY="bottom"
               position={[0, 0.08, 0]}
               outlineWidth={0.025}
-              outlineColor="#10161F"
+              outlineColor="#F4F2FB"
             >
               {hoveredStar.skill.name}
             </Text>
             <Text
               font={TEXT_FONT}
               fontSize={0.21}
-              color="#C9D3D0"
+              color="#3A3858"
               anchorX="center"
               anchorY="top"
               position={[0, 0.02, 0]}
               maxWidth={5.2}
               textAlign="center"
               outlineWidth={0.02}
-              outlineColor="#10161F"
+              outlineColor="#F4F2FB"
             >
               {hoveredStar.usedInLine}
             </Text>

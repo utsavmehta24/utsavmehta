@@ -35,8 +35,8 @@ export default function App() {
 
   // Only the active stage's copy column is shown, so sticky columns never stack on short screens.
   useEffect(() => {
-    document.documentElement.dataset.stage = stage;
-  }, [stage]);
+    document.documentElement.dataset.stage = mode === 'recruiter' ? 'recruiter' : stage;
+  }, [stage, mode]);
 
   useEffect(() => {
     const { setQuality, setReducedMotion } = useStore.getState();

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
-import { ANCHOR_U, pipelineAt, pipelineTangentAt } from '../world';
+import { ANCHOR_U, pipelineAt, pipelineTangentAt, STAGE_PROGRESS } from '../world';
 import { pipelineState } from './state';
 import { useStore } from '@/state/store';
 import vert from '@/shaders/streamplane.vert.glsl?raw';
@@ -27,12 +27,12 @@ export default function ValidationPlane() {
         transparent: true,
         depthWrite: false,
         side: THREE.DoubleSide,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
         uniforms: {
           uClock: { value: 0 },
           uPressure: { value: 0 },
           uGate: { value: LANE_RADIUS / RADIUS },
-          uColor: { value: new THREE.Color('#8CC7B5') },
+          uColor: { value: new THREE.Color('#2DE2E6') },
           uFade: { value: 0 },
         },
       }),
@@ -51,7 +51,15 @@ export default function ValidationPlane() {
     mat.uniforms.uPressure.value = pipelineState.pressure;
     // Hidden behind the hero name; the gate fades in once the letters start to dissolve.
     const p = useStore.getState().progress;
-    mat.uniforms.uFade.value = THREE.MathUtils.smoothstep(p, 0.05, 0.14);
+    // ...and fades out before the camera passes through it on the way to the project map.
+    mat.uniforms.uFade.value =
+      THREE.MathUtils.smoothstep(p, 0.05, 0.14) *
+      (1 -
+        THREE.MathUtils.smoothstep(
+          p,
+          STAGE_PROGRESS.transform[1] - 0.07,
+          STAGE_PROGRESS.transform[1] - 0.03,
+        ));
   });
 
   return (

@@ -7,8 +7,8 @@
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background-color: var(--color-night-slate, #10161f);
-  color: var(--color-paper, #c9d3d0);
+  background-color: var(--color-night-slate, #f4f2fb);
+  color: var(--color-paper, #423f63);
 }
 
 .loader__inner {
@@ -56,7 +56,7 @@
   font-size: 13px;
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
-  color: var(--color-paper, #c9d3d0);
+  color: var(--color-paper, #423f63);
   user-select: none;
 }
 
@@ -73,7 +73,7 @@
   font-family: var(--font-body, 'IBM Plex Sans', system-ui, sans-serif);
   font-size: 0.85rem;
   line-height: 1.2;
-  color: var(--color-paper, #c9d3d0);
+  color: var(--color-paper, #423f63);
   text-decoration: none;
   cursor: pointer;
 }
@@ -82,11 +82,11 @@
 .loader__skip:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.25em;
-  color: var(--color-cryo, #f2f6f4);
+  color: var(--color-cryo, #15132b);
 }
 
 .loader__skip:focus-visible {
-  outline: 2px solid var(--color-sodium, #ff9f43);
+  outline: 2px solid var(--color-sodium, #3d6bff);
   outline-offset: 3px;
 }
 

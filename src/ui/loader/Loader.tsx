@@ -222,7 +222,7 @@ export default function Loader() {
                 height={7}
                 rx={3.5}
                 fill="none"
-                stroke="#2A3646"
+                stroke="#2A2D5E"
                 strokeWidth={1}
                 vectorEffect="non-scaling-stroke"
               />
@@ -234,7 +234,7 @@ export default function Loader() {
                     width={solidWidth}
                     height={2.5}
                     rx={1.25}
-                    fill="#FF9F43"
+                    fill="#3D6BFF"
                   />
                   {endSeal < 1 &&
                     STREAM_DOTS.map((dot) => (
@@ -244,7 +244,7 @@ export default function Loader() {
                         cx={headX - dot.offset}
                         cy={dot.cy}
                         r={dot.r}
-                        fill="#FF9F43"
+                        fill="#3D6BFF"
                         style={{ animationDelay: dot.delay }}
                       />
                     ))}

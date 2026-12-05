@@ -5,10 +5,12 @@ import {
   NEXT,
   PERSON,
   PROJECTS,
+  PROJECT_DOMAINS,
   SKILLS,
   SKILL_DOMAINS,
   STAGES,
   TIMELINE,
+  type ProjectDomain,
   type SkillDomain,
 } from '@/data/profile';
 import { useStore, type Stage } from '@/state/store';
@@ -58,6 +60,28 @@ function StageIntro({ stage }: { stage: 'ingest' | 'transform' | 'model' | 'serv
       </h2>
       <p className="body-copy">{s.body}</p>
     </>
+  );
+}
+
+const TICKER = [
+  'Utsav Mehta',
+  'AI',
+  'Data engineering',
+  'MLOps',
+  'Analyst at dentsu',
+  'Pune, India',
+];
+
+/** A dot-matrix marquee along the bottom of the hero; decorative, the h1 carries the meaning. */
+function HeroTicker() {
+  const run = TICKER.join('  ✦  ') + '  ✦  ';
+  return (
+    <div className="hero-ticker" aria-hidden="true">
+      <div className="hero-ticker__track">
+        <span>{run}</span>
+        <span>{run}</span>
+      </div>
+    </div>
   );
 }
 
@@ -146,9 +170,22 @@ function Model() {
   return (
     <Section stage="model" headingId="model-heading">
       <StageIntro stage="model" />
+      <ul className="domain-legend" aria-label="Project types">
+        {(Object.entries(PROJECT_DOMAINS) as [ProjectDomain, { label: string }][]).map(
+          ([id, d]) => (
+            <li key={id} data-domain={id}>
+              <span className="domain-legend__swatch" aria-hidden="true" />
+              {d.label}
+              <span className="domain-legend__count">
+                {PROJECTS.filter((p) => p.domain === id).length}
+              </span>
+            </li>
+          ),
+        )}
+      </ul>
       <ul className="project-list">
         {PROJECTS.map((p) => (
-          <li key={p.id}>
+          <li key={p.id} data-domain={p.domain}>
             <button
               type="button"
               data-project-btn={p.id}
@@ -229,6 +266,7 @@ function Contact() {
 export default function Sections() {
   return (
     <>
+      <HeroTicker />
       <Hero />
       <Ingest />
       <Transform />

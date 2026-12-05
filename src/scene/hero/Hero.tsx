@@ -77,7 +77,8 @@ export default function Hero() {
   const size = useThree((s) => s.size);
   const dpr = useThree((s) => s.viewport.dpr);
 
-  const narrow = size.width < 768;
+  // Phones and portrait tablets stack the name above the copy.
+  const narrow = size.width < 768 || (size.width < 1024 && size.width < size.height);
   const coarse =
     typeof window !== 'undefined' && (window.matchMedia?.('(pointer: coarse)').matches ?? false);
   const count = narrow || coarse ? Math.min(MOBILE_CAP, COUNT[quality]) : COUNT[quality];
@@ -178,8 +179,8 @@ function HeroPoints({ built, dpr, aspect, reducedMotion }: HeroPointsProps) {
       uExtent: { value: new THREE.Vector2(halfW, halfH) },
       uDrift: { value: new THREE.Vector3() },
       uTouch: { value: touch.texture },
-      uCryo: { value: new THREE.Color('#F2F6F4') },
-      uSodium: { value: new THREE.Color('#FF9F43') },
+      uCryo: { value: new THREE.Color('#15132B') },
+      uSodium: { value: new THREE.Color('#3D6BFF') },
     }),
     [halfW, halfH, touch.texture],
   );
@@ -193,7 +194,7 @@ function HeroPoints({ built, dpr, aspect, reducedMotion }: HeroPointsProps) {
         transparent: true,
         depthWrite: false,
         depthTest: false,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
       }),
     [uniforms],
   );
@@ -269,7 +270,9 @@ function HeroPoints({ built, dpr, aspect, reducedMotion }: HeroPointsProps) {
     const u = uniforms;
     u.uTime.value = state.clock.elapsedTime;
     u.uIntroT.value = reducedMotion ? 99 : introT;
-    u.uFade.value = reducedMotion ? Math.min(1, introT / FADE_SECONDS) : Math.min(1, introT / 0.25);
+    u.uFade.value =
+      (reducedMotion ? Math.min(1, introT / FADE_SECONDS) : Math.min(1, introT / 0.25)) *
+      (1 - smoothstep(0.02, 0.065, progress));
     u.uVelocity.value +=
       (Math.min(1, Math.abs(scrollState.velocity) / 40) - u.uVelocity.value) * 0.1;
     u.uReduced.value = reducedMotion ? 1 : 0;

@@ -48,6 +48,8 @@ function setToneMappedFalse(mesh: TroikaTextMesh | null): void {
   }
 }
 
+const nearScratch = new THREE.Vector3();
+
 export default function MilestoneNode({
   layout,
   geometry,
@@ -83,7 +85,7 @@ export default function MilestoneNode({
             fragmentShader: haloFrag,
             transparent: true,
             depthWrite: false,
-            blending: THREE.AdditiveBlending,
+            blending: THREE.NormalBlending,
             toneMapped: false,
             uniforms: {
               uColor: { value: new THREE.Color(COLOR_SODIUM) },
@@ -104,7 +106,7 @@ export default function MilestoneNode({
   const edgeMaterial = useMemo(
     () =>
       new THREE.LineBasicMaterial({
-        color: new THREE.Color('#FFD2A3'),
+        color: new THREE.Color('#FFD36E'),
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -159,7 +161,10 @@ export default function MilestoneNode({
     }
 
     const raw = reducedMotion ? 1 : clamp01((progress - revealStart) / revealWidth);
-    const alpha = smoothstep01(raw) * outFade(progress);
+    // Fade out before the camera gets close enough for the node to fill the screen.
+    mesh.getWorldPosition(nearScratch);
+    const near = smoothstep01((nearScratch.distanceTo(state.camera.position) - 5) / 5);
+    const alpha = smoothstep01(raw) * outFade(progress) * near;
     const visible = alpha > 0.002;
 
     group.visible = visible;
